@@ -21,8 +21,8 @@
 
 /* Inline icons inside buttons must not fall back to the SVG default 300×150 viewport. */
 .btn .icon {
-  width: 16px;
-  height: 16px;
+  width: 20px;
+  height: 20px;
 }
 
 .btn--primary {
@@ -89,9 +89,10 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 24px;
+  min-width: 24px;
   height: 24px;
-  border-radius: 50%;
+  padding: 0 7px;
+  border-radius: 12px;
   background: var(--btn-accent-bg);
   color: var(--btn-accent-content);
 }
@@ -316,6 +317,7 @@
 .dropdown-list {
   box-sizing: border-box;
   width: 228px;
+  max-width: 100%;
   padding: 4px 16px;
   border-radius: 8px;
   background: var(--white);
@@ -679,8 +681,8 @@
 }
 
 .select__icon {
-  width: 16px;
-  height: 16px;
+  width: 24px;
+  height: 24px;
   color: var(--grey-40);
 }
 
@@ -753,67 +755,4 @@
 .file-item__remove .icon {
   width: 24px;
   height: 24px;
-}
-
-/* ---------- Превью карточек главной ---------- */
-.swatches {
-  display: flex;
-  gap: 8px;
-}
-
-.swatch {
-  width: 44px;
-  height: 44px;
-  border-radius: 7px;
-}
-
-.swatch--blue { background: var(--blue-100); }
-.swatch--acid { background: var(--acid-100); }
-.swatch--black { background: var(--black); }
-
-.type-sample {
-  font-family: var(--font-family);
-  font-size: 32px;
-  font-weight: 400;
-  line-height: 44px;
-  white-space: nowrap;
-}
-
-.type-sample--blue { color: var(--blue-100); }
-.type-sample--red { color: var(--red-100); }
-
-.icon-trio {
-  display: flex;
-  gap: 16px;
-  color: var(--text-primary);
-}
-
-/* иконки 36 px в слотах 40 px */
-.icon-trio .icon {
-  width: 36px;
-  height: 36px;
-  margin: 2px;
-}
-
-.badge-set,
-.chip-set,
-.button-set {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.badge-icon {
-  display: grid;
-  place-items: center;
-  width: 24px;
-  height: 24px;
-  border-radius: 50%;
-  background: var(--blue-100);
-  color: var(--white);
-}
-
-.badge-icon .icon {
-  width: 14px;
-  height: 14px;
 }
