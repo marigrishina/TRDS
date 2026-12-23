@@ -1,0 +1,819 @@
+/* Компоненты TRDS: кнопки, метки, чипы, поля, элементы выбора, загрузка */
+
+/* ---------- Button ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  height: 40px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 10px;
+  background: none;
+  font-family: var(--font-family);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1;
+  white-space: nowrap;
+  color: var(--text-primary);
+}
+
+/* Inline icons inside buttons must not fall back to the SVG default 300×150 viewport. */
+.btn .icon {
+  width: 16px;
+  height: 16px;
+}
+
+.btn--primary {
+  background: var(--btn-primary-bg);
+  color: var(--btn-primary-content);
+}
+
+.btn--primary:hover {
+  background: var(--btn-primary-bg-hover);
+}
+
+.btn--primary:active {
+  background: var(--btn-primary-bg-active);
+}
+
+.btn--secondary {
+  background: var(--btn-secondary-bg);
+  color: var(--btn-secondary-content);
+}
+
+.btn--secondary:hover {
+  background: var(--btn-secondary-bg-hover);
+}
+
+.btn--accent {
+  background: var(--btn-accent-bg);
+  color: var(--btn-accent-content);
+}
+
+.btn--accent:hover {
+  background: var(--btn-accent-bg-hover);
+}
+
+.btn--accent:active {
+  background: var(--btn-accent-bg-active);
+}
+
+.btn--outline {
+  color: var(--btn-outline-content);
+  box-shadow: 0 0 0 1px var(--btn-outline-border);
+}
+
+.btn--outline:hover {
+  color: var(--btn-outline-border-hover);
+  box-shadow: 0 0 0 1px var(--btn-outline-border-hover);
+}
+
+.btn--outline:active {
+  color: var(--btn-outline-border-active);
+  box-shadow: 0 0 0 1px var(--btn-outline-border-active);
+}
+
+.btn--icon {
+  width: 40px;
+  padding: 0;
+}
+
+.btn--icon .icon {
+  width: 20px;
+  height: 20px;
+}
+
+.btn__counter {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--btn-accent-bg);
+  color: var(--btn-accent-content);
+}
+
+/* ---------- Badge ---------- */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4.5px; /* Large: иконки 14 px, отступы по 10 px */
+  height: 28px;
+  padding: 0 10px;
+  border-radius: 14px;
+  background: var(--grey-10);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1;
+  white-space: nowrap;
+  color: var(--text-primary);
+}
+
+.badge--light {
+  background: var(--blue-10);
+  color: var(--blue-100);
+}
+
+.badge--accent {
+  background: var(--acid-100);
+}
+
+.badge .icon {
+  width: 14px;
+  height: 14px;
+}
+
+/* ---------- Chip ---------- */
+/* Базовый вид: Selectable, не выбран, Brand Blue. Цвет задаёт набор переменных, состояние — класс.
+   Large: 38 px, текст Body/L Semibold, иконка 16 px */
+.chip {
+  --chip-off: var(--blue-10);
+  --chip-off-hover: var(--blue-5);
+  --chip-remove-hover: var(--blue-20);
+  --chip-on: var(--blue-100);
+  --chip-on-hover: var(--blue-80);
+  --chip-on-fg: var(--white);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 38px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--chip-off);
+  font-family: var(--font-family);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+  color: var(--black);
+}
+
+.chip .icon {
+  width: 16px;
+  height: 16px;
+}
+
+/* Цвета: не выбран — светлый оттенок, выбран — насыщенный */
+.chip--acid-green { --chip-off: var(--acid-20); --chip-off-hover: var(--acid-10); --chip-remove-hover: var(--acid-40); --chip-on: var(--acid-100); --chip-on-hover: var(--acid-80); --chip-on-fg: var(--black); }
+.chip--red { --chip-off: var(--red-10); --chip-off-hover: var(--red-5); --chip-remove-hover: var(--red-20); --chip-on: var(--red-100); --chip-on-hover: var(--red-80); --chip-on-fg: var(--white); }
+.chip--yellow { --chip-off: var(--yellow-20); --chip-off-hover: var(--yellow-10); --chip-remove-hover: var(--yellow-40); --chip-on: var(--yellow-100); --chip-on-hover: var(--yellow-80); --chip-on-fg: var(--black); }
+.chip--green { --chip-off: var(--green-20); --chip-off-hover: var(--green-10); --chip-remove-hover: var(--green-40); --chip-on: var(--green-100); --chip-on-hover: var(--green-80); --chip-on-fg: var(--black); }
+
+/* Состояния: Hover, Focus, Disabled. Selected (выбран) — независимое свойство */
+.chip:hover,
+.chip.is-hover {
+  background: var(--chip-off-hover);
+}
+
+.chip--removable:hover,
+.chip--removable.is-hover {
+  background: var(--chip-remove-hover);
+}
+
+.chip.is-selected {
+  background: var(--chip-on);
+  color: var(--chip-on-fg);
+}
+
+.chip.is-selected:hover,
+.chip.is-selected.is-hover {
+  background: var(--chip-on-hover);
+}
+
+.chip:focus-visible,
+.chip.is-focus {
+  outline: 1px solid var(--focus-border);
+  outline-offset: 0;
+}
+
+.chip:disabled,
+.chip.is-disabled {
+  background: none;
+  color: var(--grey-40);
+  cursor: not-allowed;
+}
+
+.chip.is-selected:disabled,
+.chip.is-selected.is-disabled {
+  background: var(--grey-10);
+}
+
+/* Medium: 30 px, текст Body/M Semibold, иконка 14 px */
+.chip--md {
+  height: 30px;
+  padding: 0 10px;
+  gap: 4px;
+  border-radius: 8px;
+  font-size: 14px;
+}
+
+.chip--md .icon {
+  width: 14px;
+  height: 14px;
+}
+
+/* Small: 24 px, текст Caption Semibold, иконка 12 px */
+.chip--sm {
+  height: 24px;
+  padding: 0 8px;
+  gap: 2px;
+  border-radius: 8px;
+  font-size: 12px;
+}
+
+.chip--sm .icon {
+  width: 12px;
+  height: 12px;
+}
+
+/* на главной в превью чипы показаны в промежуточном размере 32 px */
+.card .chip {
+  height: 32px;
+  padding: 0 10px;
+  gap: 4px;
+  font-size: 14px;
+  font-weight: 400;
+}
+
+/* ---------- Dropdown ---------- */
+/* Строка меню: символ слева, Label / Description, символ справа. Высота 45 px, ширина 232 px */
+.dropdown {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  width: 232px;
+  min-height: 45px;
+  padding: 0;
+  border: 0;
+  background: none;
+  text-align: left;
+  color: var(--text-primary);
+}
+
+.dropdown__icon {
+  width: 24px;
+  height: 24px;
+  margin-top: -1px;
+  color: var(--blue-100);
+}
+
+.dropdown__body {
+  flex: 1;
+  min-width: 0;
+  align-self: center;
+}
+
+.dropdown__label {
+  display: block;
+  font: var(--text-body-l-semibold);
+}
+
+.dropdown__desc {
+  display: block;
+  margin-top: 1px;
+  font: var(--text-body-l);
+  color: var(--grey-40);
+}
+
+/* Тип: Selected — выбранная строка, Error — ошибка */
+.dropdown--selected .dropdown__label {
+  color: var(--blue-100);
+}
+
+.dropdown--error .dropdown__label,
+.dropdown--error .dropdown__icon {
+  color: var(--red-100);
+}
+
+/* Состояние Disabled */
+.dropdown--disabled .dropdown__label {
+  color: var(--grey-20);
+}
+
+.dropdown--disabled .dropdown__desc {
+  color: var(--grey-10);
+}
+
+.dropdown--disabled .dropdown__icon {
+  color: var(--grey-20);
+}
+
+/* только текст: символы скрыты, но держат своё место; высота — по строке Label */
+.dropdown--text-only {
+  min-height: 22px;
+}
+
+.dropdown--text-only .dropdown__icon {
+  visibility: hidden;
+}
+
+/* Dropdown/List: карточка со строками 40 px */
+.dropdown-list {
+  box-sizing: border-box;
+  width: 228px;
+  padding: 4px 16px;
+  border-radius: 8px;
+  background: var(--white);
+  box-shadow: 0 4px 12px rgba(30, 33, 38, 0.12);
+}
+
+.dropdown-list__row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 40px;
+  font: var(--text-body-l-semibold);
+}
+
+/* Dropdown/Symbol: отдельный символ (кнопка со стрелкой) */
+.dropdown-symbol .dropdown__icon {
+  margin-top: 0;
+}
+
+/* ---------- Selection ---------- */
+.selection-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Контролы выбора: Checkbox, Radio Button, Toggle. Базовый размер Large — 24 px.
+   is-on — выбран; is-hover / is-focus / is-disabled — состояния; класс размера: ctrl--m, ctrl--s */
+.ctrl {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  box-sizing: border-box;
+  width: 24px;
+  height: 24px;
+  color: var(--white);
+}
+
+.ctrl .icon {
+  width: 18px;
+  height: 18px;
+  visibility: hidden;
+}
+
+.ctrl.is-on .icon {
+  visibility: visible;
+}
+
+/* невыбранные: рамка 1 px без заливки */
+.ctrl--checkbox {
+  border-radius: 6px;
+  box-shadow: inset 0 0 0 1px var(--grey-40);
+}
+
+.ctrl--checkbox.is-on {
+  background: var(--blue-100);
+  box-shadow: none;
+}
+
+.ctrl--radio {
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1px var(--grey-40);
+}
+
+/* выбранный переключатель: кольцо 6 px и белая точка 12 px */
+.ctrl--radio.is-on {
+  background: var(--white);
+  box-shadow: inset 0 0 0 6px var(--blue-100);
+}
+
+.ctrl--toggle {
+  position: relative;
+  width: 44px;
+  border-radius: 12px;
+  background: var(--grey-40);
+}
+
+.ctrl--toggle::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--white);
+}
+
+.ctrl--toggle.is-on {
+  background: var(--blue-100);
+}
+
+.ctrl--toggle.is-on::after {
+  right: 2px;
+  left: auto;
+}
+
+/* Состояния */
+.ctrl--checkbox.is-hover,
+.ctrl--toggle.is-hover,
+.ctrl--checkbox.is-on.is-hover,
+.ctrl--toggle.is-on.is-hover {
+  background: var(--blue-80);
+}
+
+.ctrl--radio.is-on.is-hover {
+  box-shadow: inset 0 0 0 6px var(--blue-80);
+}
+
+.ctrl.is-focus {
+  outline: 1px solid var(--focus-border);
+  outline-offset: 0;
+}
+
+.ctrl.is-disabled {
+  box-shadow: inset 0 0 0 1px var(--grey-20);
+  cursor: not-allowed;
+}
+
+.ctrl--checkbox.is-on.is-disabled {
+  background: var(--grey-10);
+  color: var(--grey-40);
+}
+
+.ctrl--radio.is-on.is-disabled {
+  background: var(--grey-5);
+  box-shadow: inset 0 0 0 6px var(--grey-40);
+}
+
+.ctrl--toggle.is-disabled,
+.ctrl--toggle.is-on.is-disabled {
+  background: var(--grey-10);
+}
+
+/* Medium: 20 px, иконка 14 px */
+.ctrl--m {
+  width: 20px;
+  height: 20px;
+}
+
+.ctrl--m .icon {
+  width: 14px;
+  height: 14px;
+}
+
+.ctrl--checkbox.ctrl--m {
+  border-radius: 5px;
+}
+
+.ctrl--radio.ctrl--m.is-on {
+  box-shadow: inset 0 0 0 5px var(--blue-100);
+}
+
+.ctrl--toggle.ctrl--m {
+  width: 36px;
+  height: 20px;
+  border-radius: 10px;
+}
+
+.ctrl--toggle.ctrl--m::after {
+  width: 16px;
+  height: 16px;
+}
+
+/* Small: 16 px, иконка 10 px */
+.ctrl--s {
+  width: 16px;
+  height: 16px;
+}
+
+.ctrl--s .icon {
+  width: 10px;
+  height: 10px;
+}
+
+.ctrl--checkbox.ctrl--s {
+  border-radius: 4px;
+}
+
+.ctrl--radio.ctrl--s.is-on {
+  box-shadow: inset 0 0 0 4px var(--blue-100);
+}
+
+.ctrl--toggle.ctrl--s {
+  width: 28px;
+  height: 16px;
+  border-radius: 8px;
+}
+
+.ctrl--toggle.ctrl--s::after {
+  width: 12px;
+  height: 12px;
+}
+
+/* Selection/Label: контрол с подписью и необязательным описанием */
+.ctrl-label {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: 12px;
+  text-align: left;
+}
+
+.ctrl-label .ctrl {
+  margin-top: 2px;
+}
+
+.ctrl-label__title {
+  display: block;
+  font: var(--text-body-l-semibold);
+}
+
+.ctrl-label__desc {
+  display: block;
+  font: var(--text-body-l);
+  color: var(--grey-40);
+}
+
+/* только Label: контрол по центру строки */
+.ctrl-label--center {
+  align-items: center;
+}
+
+.ctrl-label--center .ctrl {
+  margin-top: 0;
+}
+
+.ctrl-label.is-disabled .ctrl-label__title {
+  color: var(--grey-40);
+}
+
+.ctrl-label.is-disabled .ctrl-label__desc {
+  color: var(--grey-20);
+}
+
+/* ---------- Text Field ---------- */
+.field {
+  display: block;
+}
+
+.field__label {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  font: var(--text-caption-semibold);
+  color: var(--text-primary);
+}
+
+.field__info {
+  width: 12px;
+  height: 12px;
+}
+
+.field__required {
+  color: var(--red-100);
+}
+
+.field__control {
+  position: relative;
+  margin-top: 6px;
+}
+
+.input {
+  display: block;
+  width: 100%;
+  height: 36px;
+  padding: 0 12px;
+  border: 1px solid var(--grey-40);
+  border-radius: 8px;
+  background: var(--white);
+  font-family: var(--font-family);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 34px;
+  color: var(--text-primary);
+}
+
+.input::placeholder {
+  color: var(--grey-40);
+}
+
+.input:hover {
+  border-color: var(--grey-60);
+}
+
+.input:focus,
+.input.is-focus {
+  outline: none;
+  border-color: var(--blue-100);
+}
+
+.input--with-icon {
+  padding-right: 40px;
+}
+
+.input-icon {
+  position: absolute;
+  top: 9px;
+  right: 8px;
+  width: 18px;
+  height: 18px;
+  color: var(--grey-40);
+  pointer-events: none;
+}
+
+/* статичный курсор для демо-состояния «ввод» */
+.caret {
+  position: absolute;
+  top: 10px;
+  left: 12px;
+  width: 2px;
+  height: 16px;
+  background: var(--grey-40);
+  pointer-events: none;
+}
+
+.field__desc {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  margin-top: 6px;
+  font-family: var(--font-family);
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 16px;
+  color: var(--text-secondary);
+}
+
+/* ---------- Select ---------- */
+.select {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  width: 100%;
+  height: 36px;
+  margin-top: 6px;
+  padding: 0 8px 0 12px;
+  border: 1px solid var(--grey-40);
+  border-radius: 8px;
+  background: var(--white);
+  font-family: var(--font-family);
+  font-size: 12px;
+  line-height: 1;
+  color: var(--text-primary);
+}
+
+.select:hover {
+  border-color: var(--grey-60);
+}
+
+.select__value {
+  font-weight: 500;
+}
+
+.select--single .select__value {
+  flex: 1;
+  text-align: left;
+}
+
+.select .chip {
+  margin-left: auto;
+}
+
+.select__icon {
+  width: 16px;
+  height: 16px;
+  color: var(--grey-40);
+}
+
+/* ---------- Upload / файл ---------- */
+.file-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 304px;
+  max-width: 100%;
+  height: 42px;
+  padding: 0 17px;
+  border-radius: 8px;
+  background: var(--grey-5);
+}
+
+/* иконка файла — 20 px в слоте 24 px */
+.file-item__icon {
+  width: 20px;
+  height: 20px;
+  margin: 0 2px;
+  color: var(--blue-80);
+}
+
+.file-item__body {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  align-self: center;
+  border-bottom: 2px solid var(--grey-10);
+  background: linear-gradient(to right, var(--blue-100) var(--progress, 0%), transparent var(--progress, 0%)) bottom / 100% 2px no-repeat;
+}
+
+.file-item__name {
+  display: block;
+  font-family: var(--font-family);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 19px;
+  color: var(--text-primary);
+}
+
+.file-item__percent {
+  position: absolute;
+  top: 0;
+  right: 0;
+  font-family: var(--font-family);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 19px;
+  color: var(--text-primary);
+}
+
+.file-item__remove {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  color: var(--grey-60);
+}
+
+.file-item__remove:hover {
+  color: var(--text-primary);
+}
+
+.file-item__remove .icon {
+  width: 24px;
+  height: 24px;
+}
+
+/* ---------- Превью карточек главной ---------- */
+.swatches {
+  display: flex;
+  gap: 8px;
+}
+
+.swatch {
+  width: 44px;
+  height: 44px;
+  border-radius: 7px;
+}
+
+.swatch--blue { background: var(--blue-100); }
+.swatch--acid { background: var(--acid-100); }
+.swatch--black { background: var(--black); }
+
+.type-sample {
+  font-family: var(--font-family);
+  font-size: 32px;
+  font-weight: 400;
+  line-height: 44px;
+  white-space: nowrap;
+}
+
+.type-sample--blue { color: var(--blue-100); }
+.type-sample--red { color: var(--red-100); }
+
+.icon-trio {
+  display: flex;
+  gap: 16px;
+  color: var(--text-primary);
+}
+
+/* иконки 36 px в слотах 40 px */
+.icon-trio .icon {
+  width: 36px;
+  height: 36px;
+  margin: 2px;
+}
+
+.badge-set,
+.chip-set,
+.button-set {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.badge-icon {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--blue-100);
+  color: var(--white);
+}
+
+.badge-icon .icon {
+  width: 14px;
+  height: 14px;
+}

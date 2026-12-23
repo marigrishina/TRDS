@@ -1,0 +1,507 @@
+/* Страницы разделов: заголовок страницы, карточка «Пример», секции с плитками */
+
+/* ---------- Заголовок страницы ---------- */
+.page-subtitle {
+  margin-top: 11px;
+  font: var(--text-body-l-semibold);
+  color: var(--text-primary);
+}
+
+/* ---------- Карточка «Пример» ---------- */
+.demo {
+  --border-card: #e0e3e8;
+  margin-top: 32px;
+  border: 1px solid var(--border-card);
+  border-radius: 12px;
+  background: #ffffff;
+}
+
+.demo__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  box-sizing: border-box;
+  height: 65px; /* 64 px под текст + линия снизу */
+  padding: 20px 20px 0;
+  border-bottom: 1px solid var(--border-card);
+  font: 400 18px / 24px var(--font-family);
+}
+
+.demo__reset {
+  margin-top: 6px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: 400 12px / 16px var(--font-family);
+  color: var(--link-content);
+  cursor: pointer;
+}
+
+.demo__reset:hover {
+  color: var(--link-content-hover);
+}
+
+.demo__body {
+  display: flex;
+  align-items: stretch;
+}
+
+/* сцена: светлый фон с сеткой точек 24 px */
+.demo__stage {
+  display: flex;
+  flex: 1 1 auto;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  padding: 24px;
+  background-color: #f7f9fb;
+  background-image: radial-gradient(circle at 16px 16px, #ebeef3 1px, transparent 1.5px);
+  background-size: 24px 24px;
+}
+
+.demo__panel {
+  flex: none;
+  width: 420px;
+  padding: 24px 20px 24px 23px;
+  border-left: 1px solid var(--border-card);
+}
+
+.opt + .opt {
+  margin-top: 19px;
+}
+
+/* подпись настройки: Body/L Regular; строка 24 px держит базовую линию, как в макете */
+.opt__label {
+  font: 400 16px / 24px var(--font-family);
+}
+
+/* ряд чипов; внутри одной настройки ряды заданы явно (как в макете) */
+.opt__row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 7px;
+}
+
+/* в макете подписи «Компонент» и «Тип» набраны 18 px, остальные — 16 px */
+.opt__label--lg {
+  font-size: 18px;
+}
+
+/* в макете первая настройка отличается: подпись 18 px и отступ до чипов на 2 px больше */
+.demo__panel > .opt:first-child .opt__label {
+  font-size: 18px;
+}
+
+.demo__panel > .opt:first-child .opt__row {
+  margin-top: 9px;
+}
+
+.opt__row + .opt__row {
+  margin-top: 8px;
+}
+
+.opt__chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 32px;
+  height: 36px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--black);
+  font-family: var(--font-family);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--white);
+  cursor: pointer;
+}
+
+.opt__chip.is-on {
+  background: var(--blue-100);
+}
+
+.opt__chip:focus-visible {
+  outline: 2px solid var(--focus-border);
+  outline-offset: 2px;
+}
+
+/* ---------- Секция: текст слева, примеры справа ---------- */
+.sec {
+  display: grid;
+  grid-template-columns: 280px minmax(0, 1fr);
+  column-gap: 36px;
+  align-items: start;
+  margin-top: 32px;
+}
+
+.sec__title {
+  font: var(--text-heading-m);
+}
+
+.sec__desc {
+  margin-top: 8px;
+  font: var(--text-body-l);
+}
+
+.tiles-label {
+  font: var(--text-body-l-semibold);
+}
+
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(var(--cols, 3), minmax(0, 1fr));
+  gap: 12px;
+  width: 768px;
+  max-width: 100%;
+}
+
+.tiles-label + .tiles {
+  margin-top: 12px;
+}
+
+.tiles + .tiles-label {
+  margin-top: 12px;
+}
+
+/* плитка: фиксированная высота (по умолчанию 84), содержимое по центру, подпись снизу */
+.tile {
+  --h: 84px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: var(--h);
+  padding: 11px 12px;
+  border-radius: 8px;
+  background: var(--grey-5);
+  text-align: center;
+}
+
+/* варианты плиток со своей высотой и внутренними отступами (по макетам) */
+.tile--item { --h: 102px; padding: 17px 12px 8px; gap: 16px; } /* строка Dropdown */
+.tile--list { --h: 168px; padding: 8px 10px; gap: 8px; }        /* карточка Dropdown/List */
+.tile--sym { padding: 18px 12px; gap: 8px; }                    /* символы Dropdown */
+.tile--label { --h: 86px; padding: 8px 12px 10px; gap: 8px; }   /* Selection/Label */
+
+/* если в карточке «Пример» мало настроек, сцена всё равно остаётся высокой (как в макетах) */
+.demo__body {
+  min-height: 420px;
+}
+
+.tile__cap {
+  font: var(--text-caption-semibold);
+  color: var(--text-primary);
+}
+
+.tile__body {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Ссылка на токены внутри текста */
+.sec__desc a {
+  color: inherit;
+}
+
+/* ---------- Typography: список текстовых стилей ---------- */
+/* отступы между частями секции в макете разные, поэтому задаются per-секция */
+.type-sec {
+  margin-top: var(--sec-gap, 32px);
+}
+
+.type-sec .sec__desc {
+  margin-top: 12.5px;
+}
+
+.type-rows {
+  display: grid;
+  row-gap: var(--row-gap, 12px);
+  margin-top: var(--rows-gap, 12px);
+}
+
+/* строка стиля: слева название и параметры, справа образец */
+.type-row {
+  display: grid;
+  grid-template-columns: 280px 768px;
+  column-gap: 60px;
+  align-items: center;
+}
+
+/* подпись слева: Body/L Bold + две строки Body/L Regular; блок 74.5 px, по центру высоты образца
+   и не влияет на высоту строки (образец ниже подписи — блок выходит за его пределы) */
+.type-row__meta {
+  position: relative;
+  align-self: stretch;
+}
+
+.type-row__text {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  font: var(--text-body-l);
+  white-space: nowrap;
+}
+
+.type-row__name {
+  margin-bottom: 8.5px;
+  font: var(--text-body-l-bold);
+}
+
+.type-box {
+  padding: 24px 32px;
+  border-radius: 8px;
+  background: var(--grey-5);
+  color: var(--black);
+}
+
+.t-display { font: var(--text-display); }
+.t-heading-xl { font: var(--text-heading-xl); }
+.t-heading-l { font: var(--text-heading-l); }
+.t-heading-m { font: var(--text-heading-m); }
+.t-body-l-bold { font: var(--text-body-l-bold); }
+.t-body-l-semibold { font: var(--text-body-l-semibold); }
+.t-body-l { font: var(--text-body-l); }
+.t-body-m-bold { font: var(--text-body-m-bold); }
+.t-body-m-medium { font: var(--text-body-m-medium); }
+.t-body-m { font: var(--text-body-m); }
+.t-caption-semibold { font: var(--text-caption-semibold); }
+
+/* ---------- Color: палитра и семантические токены ---------- */
+.palette {
+  margin-top: 25px;
+}
+
+.palette__row {
+  display: grid;
+  grid-template-columns: 280px minmax(0, 1fr);
+  column-gap: 36px;
+  align-items: start;
+}
+
+.palette__row + .palette__row {
+  margin-top: 36px;
+}
+
+.palette__title {
+  font: var(--text-body-l-semibold);
+}
+
+.palette__desc {
+  max-width: 250px;
+  margin-top: 5.6px;
+  font: var(--text-body-l);
+}
+
+.palette__list {
+  display: flex;
+  gap: 13.8px;
+  padding-left: 13px; /* ряд из 7 образцов короче сетки и в макете сдвинут от края */
+}
+
+.swatch-card {
+  width: 94px;
+}
+
+.swatch-card__chip {
+  height: 72px;
+  border-radius: 8px;
+}
+
+.swatch-card__name {
+  margin-top: 6px;
+  font: var(--text-body-l);
+}
+
+.swatch-card__hex {
+  margin-top: 6px;
+  font: var(--text-caption-semibold);
+}
+
+/* таблица токенов: Цвет | Переменная | Источник | HEX | Применение */
+.tokens {
+  --token-columns: 56px 358px 206px 104px minmax(0, 1fr);
+  max-width: 1104px;
+  margin-top: 28px;
+}
+
+.tokens__head,
+.token {
+  display: grid;
+  grid-template-columns: var(--token-columns);
+}
+
+.tokens__head {
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--grey-20);
+  font: var(--text-body-l-semibold);
+}
+
+.tokens__group {
+  margin-top: 5px;
+}
+
+.tokens__head + .tokens__group {
+  margin-top: 12px;
+}
+
+.tokens__title {
+  margin-bottom: 6.2px;
+  font: var(--text-body-l-semibold);
+}
+
+/* в макете заголовок группы Link sits на 2 px ниже остальных */
+.tokens__title--low {
+  margin-top: 2.3px;
+  margin-bottom: 3.9px;
+}
+
+.token {
+  align-items: center;
+  height: 44.3px;
+  font: var(--text-body-l);
+}
+
+/* образец цвета 36 × 30 */
+.token__chip {
+  width: 36px;
+  height: 30px;
+  border-radius: 6px;
+}
+
+/* ---------- Badge: цвета ---------- */
+.badge--light.brand-blue { background: var(--blue-10); color: var(--blue-100); }
+.badge--light.acid-green { background: var(--acid-20); }
+.badge--light.red { background: var(--red-10); }
+.badge--light.yellow { background: var(--yellow-20); }
+.badge--light.green { background: var(--green-20); }
+
+.badge--bright { background: var(--grey-10); color: var(--black); }
+.badge--bright.brand-blue { background: var(--blue-100); color: var(--white); }
+.badge--bright.acid-green { background: var(--acid-100); }
+.badge--bright.red { background: var(--red-100); color: var(--white); }
+.badge--bright.yellow { background: var(--yellow-100); }
+.badge--bright.green { background: var(--green-100); }
+
+/* Small: 24 px, текст и иконки 12 px */
+.badge--sm {
+  gap: 3px;
+  height: 24px;
+  padding: 0 8px;
+  border-radius: 12px;
+  font-size: 12px;
+}
+
+.badge--sm .icon {
+  width: 12px;
+  height: 12px;
+}
+
+/* Badge/Icon — круглая метка */
+.badge--icon {
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border-radius: 50%;
+}
+
+.badge--icon.badge--sm {
+  width: 20px;
+  height: 20px;
+}
+
+/* ---------- Icons catalogue ---------- */
+.icon-toolbar { display:flex; justify-content:space-between; margin:28px 0 14px; color:var(--text-secondary); font:var(--text-body-m); }
+.icon-toolbar__count { color:var(--grey-60); }
+.icon-section { margin-top:26px; }
+.icon-section__head { display:flex; align-items:center; justify-content:space-between; margin-bottom:12px; }
+.icon-section__head h2 { font:var(--text-heading-m); }
+.icon-section__head span { font:var(--text-caption-semibold); color:var(--grey-60); }
+.icon-grid { display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:8px 12px; max-width:1050px; }
+.icon-card { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:9px; min-width:0; height:58px; padding:6px; border:1px solid var(--grey-10); border-radius:9px; background:var(--white); color:var(--text-primary); cursor:pointer; }
+.icon-card:hover { border-color:var(--blue-100); background:var(--blue-5); }
+.icon-card .icon { width:20px; height:20px; }
+.icon-card span { max-width:100%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font:var(--text-caption); }
+/* ---------- Button documentation ---------- */
+.demo--button .demo__stage { min-height:310px; }
+.btn--large { height:48px; padding:0 18px; }
+.btn--small { height:36px; padding:0 12px; font-size:12px; }
+.btn--secondary { background:var(--btn-secondary-bg); color:var(--btn-secondary-content); }
+.btn--link { height:24px; padding:0; color:var(--blue-100); }
+.btn.is-hover { filter:brightness(.94); }
+.btn.is-active { filter:brightness(.86); }
+.btn.is-focus { outline:2px solid var(--focus-border); outline-offset:3px; }
+.btn:disabled { opacity:.38; cursor:not-allowed; }
+.button-style-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; max-width:768px; }
+.button-style-grid .tile { height:84px; }
+/* ---------- Select ---------- */
+.select-demo-field { width:320px; max-width:100%; position:relative; }
+.select-trigger { text-align:left; cursor:pointer; }
+.input-icon-static { width:18px; height:18px; color:var(--grey-40); }
+.select-menu { position:absolute; z-index:2; top:68px; left:0; width:100%; padding:5px; border:1px solid var(--grey-10); border-radius:8px; background:var(--white); box-shadow:0 5px 16px rgba(30,33,38,.12); }
+.select-menu button { display:block; width:100%; padding:9px 12px; border:0; border-radius:6px; background:transparent; text-align:left; font:var(--text-body-l); }
+.select-menu button:hover { background:var(--grey-5); }
+.select.is-hover { border-color:var(--grey-60); }
+.select.is-open { border-color:var(--blue-100); }
+.select.is-disabled { background:var(--grey-5); color:var(--grey-40); }
+.select.is-error { border-color:var(--red-100); }
+.select.is-success { border-color:var(--green-100); }
+.select--medium { height:32px; }
+.select--small { height:28px; font-size:11px; }
+.field-sample { width:100%; text-align:left; }
+.field-sample .field__label { align-self:flex-start; }
+/* ---------- Text Field ---------- */
+.text-demo-field { width:320px; max-width:100%; }
+.input--textarea { height:76px; min-height:76px; padding:9px 12px; line-height:20px; resize:vertical; }
+.input--medium { height:32px; line-height:30px; }
+.input--small { height:28px; line-height:26px; font-size:12px; }
+.input.is-hover { border-color:var(--grey-60); }
+.input.is-error { border-color:var(--red-100); }
+.input.is-success { border-color:var(--green-100); }
+.field__desc.is-error { color:var(--red-100); }
+.field__desc.is-success { color:var(--green-100); }
+/* ---------- Upload Zone ---------- */
+.upload-live { display:flex; flex-direction:column; align-items:center; gap:14px; }
+.upload-live .btn { height:36px; }
+.upload-example { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:12px; min-height:82px; padding:12px; border-radius:8px; background:var(--grey-5); }
+.upload-examples { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; max-width:768px; }
+.dropzone { display:flex; align-items:center; justify-content:center; gap:8px; min-height:56px; margin-bottom:10px; padding:16px; border:1px dashed transparent; border-radius:8px; background:var(--grey-5); color:var(--grey-60); font:var(--text-body-l); }
+.dropzone .icon { width:18px; height:18px; }
+.dropzone b { color:var(--blue-100); font-weight:600; }
+.dropzone--large { min-height:120px; }
+.dropzone.is-hover { background:var(--grey-10); }
+.dropzone.is-active { border-color:var(--blue-100); background:var(--blue-5); }
+.upload-states { max-width:768px; }
+.upload-states .dropzone { margin-bottom:10px; }
+.upload-live .file-item { margin-top:4px; }
+.btn--link { background:transparent; color:var(--blue-100); }
+.btn--link:hover { background:var(--grey-5); }
+.icon-card.is-copied { border-color:var(--green-100); background:var(--blue-5); }
+.upload-file-list { display:flex; flex-direction:column; gap:8px; margin-top:10px; }
+
+/* Дополнительные состояния и группы на страницах Button / Text Field / Upload Zone */
+.btn--icon.btn--large { width: 48px; }
+.btn--icon.btn--small { width: 36px; }
+.properties-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:24px; width:768px; max-width:100%; font:var(--text-body-m); }
+.properties-grid p { margin-top:6px; }
+.tile--wide { grid-column:1 / -1; }
+.number-control { display:flex; align-items:center; width:100%; height:36px; border:1px solid var(--grey-40); border-radius:8px; background:var(--white); overflow:hidden; }
+.number-control button { width:40px; height:100%; border:0; background:transparent; color:var(--blue-100); font-size:18px; }
+.number-control input { flex:1; min-width:0; height:100%; border:0; border-radius:0; text-align:center; }
+.number-control input:focus { outline:0; }
+.upload-example--set { min-height:168px; }
+.upload-example--set .btn { align-self:flex-start; }
+.upload-example--set .file-item { width:100%; }
+.upload-states .dropzone:last-child { flex-direction:column; gap:8px; padding:16px; }
+.upload-states .upload-file-list { width:304px; max-width:100%; }
+.file-item.is-hover { outline:1px solid var(--grey-60); }
+
+.number-control input::-webkit-outer-spin-button,
+.number-control input::-webkit-inner-spin-button { -webkit-appearance:none; margin:0; }
+.number-control input[type=number] { -moz-appearance:textfield; }
+
+.number-control { margin-top:6px; }

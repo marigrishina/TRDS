@@ -1,0 +1,126 @@
+/* TRDS — токены дизайн-системы (страницы Color и Typography макета) */
+
+@font-face {
+  font-family: "Nunito";
+  src: url("../fonts/Nunito-Variable.ttf") format("truetype");
+  font-weight: 200 1000;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  /* Main */
+  --black: #1e2126;
+  --white: #fefeff;
+
+  /* Grey */
+  --grey-100: #373737;
+  --grey-80: #5f5f5f;
+  --grey-60: #878787;
+  --grey-40: #afafaf;
+  --grey-20: #d7d7d7;
+  --grey-10: #ebebeb;
+  --grey-5: #f5f5f5;
+
+  /* Brand Blue */
+  --blue-100: #2e6cd6;
+  --blue-80: #5889de;
+  --blue-60: #81a7e6;
+  --blue-40: #aac3ee;
+  --blue-20: #d4e0f7;
+  --blue-10: #eaf0fb;
+  --blue-5: #f3f6fd;
+
+  /* Acid Green */
+  --acid-100: #c2f858;
+  --acid-80: #cef979;
+  --acid-60: #dafb9b;
+  --acid-40: #e6fbbc;
+  --acid-20: #f2fdde;
+  --acid-10: #f8feef;
+  --acid-5: #fbfdf6;
+
+  /* Red */
+  --red-100: #e52508;
+  --red-80: #ea5139;
+  --red-60: #f07c6b;
+  --red-40: #f4a79c;
+  --red-20: #f9d2cd;
+  --red-10: #fce9e7;
+  --red-5: #fcf3f2;
+
+  /* Yellow */
+  --yellow-100: #f69f13;
+  --yellow-80: #fbb242;
+  --yellow-60: #fac571;
+  --yellow-40: #fadba0;
+  --yellow-20: #fcebd0;
+  --yellow-10: #fef5e8;
+  --yellow-5: #fdf9f3;
+
+  /* Green */
+  --green-100: #77cd1a;
+  --green-80: #92d748;
+  --green-60: #ade176;
+  --green-40: #c8eaa3;
+  --green-20: #e3f4d1;
+  --green-10: #f1f9e9;
+  --green-5: #f7fbf3;
+
+  /* Semantic */
+  --bg-default: var(--white);
+  --text-primary: var(--black);
+  --text-inverse: var(--white);
+  --text-secondary: var(--grey-40);
+
+  --btn-primary-bg: var(--blue-100);
+  --btn-primary-bg-hover: var(--blue-80);
+  --btn-primary-bg-active: var(--blue-60);
+  --btn-primary-content: var(--white);
+
+  --btn-secondary-bg: var(--black);
+  --btn-secondary-bg-hover: var(--grey-100);
+  --btn-secondary-bg-active: var(--grey-80);
+  --btn-secondary-content: var(--white);
+
+  --btn-accent-bg: var(--acid-100);
+  --btn-accent-bg-hover: var(--acid-80);
+  --btn-accent-bg-active: var(--acid-60);
+  --btn-accent-content: var(--black);
+
+  --btn-outline-border: var(--blue-100);
+  --btn-outline-border-hover: var(--blue-80);
+  --btn-outline-border-active: var(--blue-60);
+  --btn-outline-content: var(--blue-100);
+
+  --btn-disabled-bg: var(--grey-10);
+  --btn-disabled-content: var(--white);
+  --btn-disabled-outline: var(--grey-10);
+
+  --link-content: var(--blue-100);
+  --link-content-hover: var(--blue-80);
+  --link-content-active: var(--blue-60);
+
+  --focus-border: var(--black);
+  --focus-secondary: var(--acid-100);
+  --focus-link: var(--grey-10);
+
+  /* Layout */
+  --header-height: 80px;
+  --sidebar-width: 289px;
+  --line-color: var(--grey-10);
+
+  /* Type */
+  --font-family: "Nunito", "Segoe UI", system-ui, sans-serif;
+  --text-display: 700 52px / 71px var(--font-family);
+  --text-heading-xl: 600 40px / 55px var(--font-family);
+  --text-heading-l: 700 32px / 44px var(--font-family);
+  --text-heading-m: 700 20px / 27px var(--font-family);
+  --text-body-l: 400 16px / 22px var(--font-family);
+  --text-body-l-semibold: 600 16px / 22px var(--font-family);
+  --text-body-l-bold: 700 16px / 22px var(--font-family);
+  --text-body-m: 400 14px / 19px var(--font-family);
+  --text-body-m-medium: 500 14px / 19px var(--font-family);
+  --text-body-m-bold: 700 14px / 19px var(--font-family);
+  --text-caption-semibold: 600 12px / 16px var(--font-family);
+}
