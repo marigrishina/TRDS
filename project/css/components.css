@@ -482,7 +482,7 @@
   height: 16px;
 }
 
-/* Small: 16 px, иконка 10 px */
+/* Small: 16 px, иконка 10 px (чекбокс — 18 px, см. ниже) */
 .ctrl--s {
   width: 16px;
   height: 16px;
@@ -493,8 +493,16 @@
   height: 10px;
 }
 
+/* чекбокс S: 18 px вместо 16 px из макета — увеличен, чтобы был заметен; меньше M (20 px). Иконка 12 px */
 .ctrl--checkbox.ctrl--s {
-  border-radius: 4px;
+  width: 18px;
+  height: 18px;
+  border-radius: 4.5px;
+}
+
+.ctrl--checkbox.ctrl--s .icon {
+  width: 12px;
+  height: 12px;
 }
 
 .ctrl--radio.ctrl--s.is-on {
